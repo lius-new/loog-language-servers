@@ -1,0 +1,10 @@
+{
+  "loog.lsp.css-language-server": {
+    "languages": ["css", "scss"],
+    "program": "${runtime.node}/node",
+    "args": ["${extension}/node_modules/vscode-langservers-extracted/bin/vscode-css-language-server", "--stdio"],
+    "markers": ["package.json"],
+    "outermost": false,
+    "fileFallback": false
+  }
+}

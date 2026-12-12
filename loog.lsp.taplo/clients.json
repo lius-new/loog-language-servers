@@ -1,0 +1,10 @@
+{
+  "loog.lsp.taplo": {
+    "languages": ["toml"],
+    "program": "${extension}/taplo",
+    "args": ["lsp", "stdio"],
+    "markers": [".taplo.toml", "taplo.toml"],
+    "outermost": false,
+    "fileFallback": false
+  }
+}

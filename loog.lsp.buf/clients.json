@@ -1,0 +1,10 @@
+{
+  "loog.lsp.buf": {
+    "languages": ["proto"],
+    "program": "${extension}/buf",
+    "args": ["lsp", "serve"],
+    "markers": ["buf.yaml", "buf.work.yaml"],
+    "outermost": true,
+    "fileFallback": false
+  }
+}

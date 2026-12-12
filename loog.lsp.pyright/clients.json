@@ -1,0 +1,10 @@
+{
+  "loog.lsp.pyright": {
+    "languages": ["python"],
+    "program": "${runtime.node}/node",
+    "args": ["${extension}/node_modules/pyright/langserver.index.js", "--stdio"],
+    "markers": ["pyrightconfig.json", "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt"],
+    "outermost": false,
+    "fileFallback": false
+  }
+}

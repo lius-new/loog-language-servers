@@ -1,0 +1,10 @@
+{
+  "loog.lsp.phpantom": {
+    "languages": ["php"],
+    "program": "${extension}/phpantom_lsp",
+    "args": [],
+    "markers": [".phpantom.toml", "composer.json"],
+    "outermost": false,
+    "fileFallback": false
+  }
+}

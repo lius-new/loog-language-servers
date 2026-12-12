@@ -1,0 +1,10 @@
+{
+  "loog.lsp.jdtls": {
+    "languages": ["java"],
+    "program": "${runtime.node}/node",
+    "args": ["${extension}/launch.mjs"],
+    "markers": ["pom.xml", "build.gradle", "build.gradle.kts", "settings.gradle", "settings.gradle.kts", ".project"],
+    "outermost": true,
+    "fileFallback": false
+  }
+}

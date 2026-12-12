@@ -1,0 +1,10 @@
+{
+  "loog.lsp.html-language-server": {
+    "languages": ["html"],
+    "program": "${runtime.node}/node",
+    "args": ["${extension}/node_modules/vscode-langservers-extracted/bin/vscode-html-language-server", "--stdio"],
+    "markers": ["package.json"],
+    "outermost": false,
+    "fileFallback": false
+  }
+}

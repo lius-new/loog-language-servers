@@ -1,0 +1,158 @@
+name: Release
+
+# Pushing a tag <extension id>-v<version>, such as loog.lsp.gopls-v0.1.12, builds that
+# folder's packages for every platform, publishes them as a GitHub release, and opens a
+# pull request that lists the version in the registry's entry for the extension. The
+# registry checks the pull request and lists the version once it is merged. The tag's
+# version must be the version in the folder's manifest.json.
+#
+# Needs the secret REGISTRY_TOKEN: a token that can open pull requests on the registry
+# repository (a fine-grained token with Contents and Pull requests write access to it,
+# or to a fork of it).
+on:
+  push:
+    tags: ['loog.lsp.*-v*']
+
+permissions:
+  contents: read
+
+env:
+  REGISTRY: lius-new/loog-extensions
+
+jobs:
+  build:
+    name: Build the packages
+    runs-on: ubuntu-latest
+    outputs:
+      folder: ${{ steps.which.outputs.folder }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: which
+        name: The tag names a folder and its version
+        run: |
+          folder="${GITHUB_REF_NAME%-v*}"
+          if [[ ! -f "$folder/manifest.json" ]]; then
+            echo "::error::The tag $GITHUB_REF_NAME names no folder: there is no $folder/manifest.json"
+            exit 1
+          fi
+          version=$(node -p "require('./$folder/manifest.json').version")
+          if [[ "$GITHUB_REF_NAME" != "$folder-v$version" ]]; then
+            echo "::error::The tag $GITHUB_REF_NAME is not $folder-v$version, the folder and version in its manifest.json"
+            exit 1
+          fi
+          echo "folder=$folder" >> "$GITHUB_OUTPUT"
+      - name: Read the Loog pin
+        id: loog
+        working-directory: ${{ steps.which.outputs.folder }}
+        run: |
+          echo "repository=$(sed -n 's/^repository = "\(.*\)"/\1/p' loog-source.toml)" >> "$GITHUB_OUTPUT"
+          echo "revision=$(sed -n 's/^revision = "\(.*\)"/\1/p' loog-source.toml)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.loog.outputs.repository }}
+          ref: ${{ steps.loog.outputs.revision }}
+          path: ${{ steps.which.outputs.folder }}/.work/loog-sdk
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      # gopls is compiled from its Go module; the others do not use Go.
+      - uses: actions/setup-go@v5
+        if: steps.which.outputs.folder == 'loog.lsp.gopls'
+        with:
+          go-version: stable
+      - working-directory: ${{ steps.which.outputs.folder }}
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - working-directory: ${{ steps.which.outputs.folder }}
+        run: node --test scripts/register.test.mjs
+      - working-directory: ${{ steps.which.outputs.folder }}
+        run: node scripts/test.mjs
+      - working-directory: ${{ steps.which.outputs.folder }}
+        run: node scripts/build.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: ${{ steps.which.outputs.folder }}/dist/*.loogext
+          if-no-files-found: error
+
+  release:
+    name: Publish the release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: dist
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.loogext --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
+
+  register:
+    name: Register in the registry
+    needs: [build, release]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: dist
+      - name: Open the registration pull request
+        env:
+          GH_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          FOLDER: ${{ needs.build.outputs.folder }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::The secret REGISTRY_TOKEN is not set; the release exists but is not registered."
+            exit 1
+          fi
+          id=$(node -p "require('./$FOLDER/manifest.json').id")
+          version=$(node -p "require('./$FOLDER/manifest.json').version")
+          branch="register/$id-$version"
+          dist="$PWD/dist"
+          script="$PWD/$FOLDER/scripts/register.mjs"
+          gh repo clone "$REGISTRY" registry -- --depth 1
+          cd registry
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          node "$script" --entry "entries/$id.json" --tag "$GITHUB_REF_NAME" \
+            --repository "$GITHUB_REPOSITORY" --owner "$GITHUB_REPOSITORY_OWNER" --dist "$dist"
+          if [[ -z "$(git status --porcelain)" ]]; then
+            echo "$id $version is already listed."
+            exit 0
+          fi
+          git add "entries/$id.json"
+          git commit -m "Register $id $version" -m "Release: https://github.com/$GITHUB_REPOSITORY/releases/tag/$GITHUB_REF_NAME"
+          # Push to the registry itself when the token may, otherwise to the token owner's fork.
+          # (git has no credential helper here, so the token goes in the address.)
+          push() { git push --force "https://x-access-token:$GH_TOKEN@github.com/$1.git" "$branch"; }
+          if [[ "$(gh api "repos/$REGISTRY" --jq .permissions.push)" == "true" ]]; then
+            push "$REGISTRY"
+            head="$branch"
+          else
+            gh repo fork "$REGISTRY" --clone=false
+            login=$(gh api user --jq .login)
+            push "$login/${REGISTRY#*/}"
+            head="$login:$branch"
+          fi
+          if [[ -z "$(gh pr list --repo "$REGISTRY" --head "$branch" --json number --jq '.[]')" ]]; then
+            gh pr create --repo "$REGISTRY" --head "$head" --base main \
+              --title "Register $id $version" \
+              --body "Lists $id $version from https://github.com/$GITHUB_REPOSITORY/releases/tag/$GITHUB_REF_NAME."
+          fi

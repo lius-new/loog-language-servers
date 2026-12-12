@@ -1,0 +1,10 @@
+{
+  "loog.lsp.typescript-language-server": {
+    "languages": ["javascript", "typescript"],
+    "program": "${runtime.node}/node",
+    "args": ["${extension}/node_modules/typescript-language-server/lib/cli.mjs", "--stdio"],
+    "markers": ["tsconfig.json", "jsconfig.json", "package.json"],
+    "outermost": false,
+    "fileFallback": false
+  }
+}

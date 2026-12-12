@@ -1,0 +1,10 @@
+{
+  "loog.lsp.roslyn": {
+    "languages": ["csharp"],
+    "program": "${extension}/roslyn",
+    "args": ["--stdio", "--autoLoadProjects", "--telemetryLevel", "off"],
+    "markers": ["global.json", "Directory.Build.props", "Directory.Packages.props"],
+    "outermost": true,
+    "fileFallback": false
+  }
+}

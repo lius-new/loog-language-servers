@@ -1,0 +1,10 @@
+{
+  "loog.lsp.gopls": {
+    "languages": ["go"],
+    "program": "${extension}/gopls",
+    "args": [],
+    "markers": ["go.work", "go.mod"],
+    "outermost": false,
+    "fileFallback": false
+  }
+}

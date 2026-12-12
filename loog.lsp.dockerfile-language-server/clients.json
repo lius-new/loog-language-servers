@@ -1,0 +1,10 @@
+{
+  "loog.lsp.dockerfile-language-server": {
+    "languages": ["dockerfile"],
+    "program": "${runtime.node}/node",
+    "args": ["${extension}/node_modules/dockerfile-language-server-nodejs/bin/docker-langserver", "--stdio"],
+    "markers": [],
+    "outermost": false,
+    "fileFallback": false
+  }
+}

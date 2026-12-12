@@ -1,0 +1,10 @@
+{
+  "loog.lsp.ruff": {
+    "languages": ["python"],
+    "program": "${extension}/ruff",
+    "args": ["server"],
+    "markers": ["ruff.toml", ".ruff.toml", "pyproject.toml"],
+    "outermost": false,
+    "fileFallback": false
+  }
+}

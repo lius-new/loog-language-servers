@@ -1,0 +1,10 @@
+{
+  "loog.lsp.lua-language-server": {
+    "languages": ["lua"],
+    "program": "${extension}/bin/lua-language-server",
+    "args": [],
+    "markers": [".luarc.json", ".luarc.jsonc"],
+    "outermost": false,
+    "fileFallback": false
+  }
+}

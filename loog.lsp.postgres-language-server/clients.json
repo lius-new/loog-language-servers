@@ -1,0 +1,10 @@
+{
+  "loog.lsp.postgres-language-server": {
+    "languages": ["sql"],
+    "program": "${extension}/postgres-language-server",
+    "args": ["lsp-proxy"],
+    "markers": ["postgres-language-server.jsonc", "postgres-language-server.json"],
+    "outermost": false,
+    "fileFallback": false
+  }
+}

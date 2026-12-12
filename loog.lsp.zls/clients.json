@@ -1,0 +1,10 @@
+{
+  "loog.lsp.zls": {
+    "languages": ["zig"],
+    "program": "${extension}/zls",
+    "args": [],
+    "markers": ["build.zig", "build.zig.zon"],
+    "outermost": false,
+    "fileFallback": true
+  }
+}

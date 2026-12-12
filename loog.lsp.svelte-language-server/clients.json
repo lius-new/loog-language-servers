@@ -1,0 +1,10 @@
+{
+  "loog.lsp.svelte-language-server": {
+    "languages": ["svelte"],
+    "program": "${runtime.node}/node",
+    "args": ["${extension}/node_modules/svelte-language-server/bin/server.js", "--stdio"],
+    "markers": ["svelte.config.js", "svelte.config.ts", "svelte.config.mjs", "svelte.config.cjs", "package.json"],
+    "outermost": false,
+    "fileFallback": false
+  }
+}

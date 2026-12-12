@@ -1,0 +1,10 @@
+{
+  "loog.lsp.neocmakelsp": {
+    "languages": ["cmake"],
+    "program": "${extension}/neocmakelsp",
+    "args": ["stdio"],
+    "markers": ["CMakeLists.txt", "CMakePresets.json"],
+    "outermost": true,
+    "fileFallback": false
+  }
+}

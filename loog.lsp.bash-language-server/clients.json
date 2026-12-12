@@ -1,0 +1,10 @@
+{
+  "loog.lsp.bash-language-server": {
+    "languages": ["bash"],
+    "program": "${runtime.node}/node",
+    "args": ["${extension}/node_modules/bash-language-server/out/cli.js", "start"],
+    "markers": [],
+    "outermost": false,
+    "fileFallback": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "loog.lsp.marksman": {
+    "languages": ["markdown"],
+    "program": "${extension}/marksman",
+    "args": ["server"],
+    "markers": [".marksman.toml"],
+    "outermost": false,
+    "fileFallback": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "loog.lsp.biome": {
+    "languages": ["javascript", "typescript", "json", "css"],
+    "program": "${extension}/biome",
+    "args": ["lsp-proxy"],
+    "markers": ["biome.json", "biome.jsonc"],
+    "outermost": false,
+    "fileFallback": false
+  }
+}

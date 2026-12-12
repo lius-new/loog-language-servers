@@ -1,0 +1,8 @@
+{
+  "loog.lsp.vscode-langservers-extracted": {
+    "kind": "node",
+    "pins": "node-runtime-pins.json",
+    "lock": "payload/package-lock.json",
+    "entry": "node_modules/vscode-langservers-extracted/bin/vscode-json-language-server"
+  }
+}

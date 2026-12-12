@@ -1,0 +1,10 @@
+{
+  "loog.lsp.graphql-language-server": {
+    "languages": ["graphql"],
+    "program": "${runtime.node}/node",
+    "args": ["${extension}/node_modules/graphql-language-service-cli/bin/graphql.js", "server", "--method", "stream"],
+    "markers": [".graphqlrc", ".graphqlrc.json", ".graphqlrc.yaml", ".graphqlrc.yml", ".graphqlrc.js", ".graphqlrc.cjs", ".graphqlrc.mjs", ".graphqlrc.ts", "graphql.config.json", "graphql.config.yaml", "graphql.config.yml", "graphql.config.js", "graphql.config.cjs", "graphql.config.mjs", "graphql.config.ts"],
+    "outermost": false,
+    "fileFallback": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "loog.lsp.yaml-language-server": {
+    "languages": ["yaml"],
+    "program": "${runtime.node}/node",
+    "args": ["${extension}/node_modules/yaml-language-server/bin/yaml-language-server", "--stdio"],
+    "markers": [],
+    "outermost": false,
+    "fileFallback": false
+  }
+}
