@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.12
+
+- The extension no longer carries the code of other languages; what it does did not change.
+
 ## 0.1.11
 
 - The extension now lives in the loog-language-servers repository, in its own folder with its own copy of the language client, and is registered from there; what it contains did not change.
