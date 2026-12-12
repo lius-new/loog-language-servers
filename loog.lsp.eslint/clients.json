@@ -5,6 +5,10 @@
     "args": ["${extension}/node_modules/vscode-langservers-extracted/bin/vscode-eslint-language-server", "--stdio"],
     "markers": ["eslint.config.js", "eslint.config.mjs", "eslint.config.cjs", ".eslintrc.json", ".eslintrc.js", ".eslintrc.cjs", ".eslintrc.yml", ".eslintrc.yaml", ".eslintrc", "package.json"],
     "outermost": false,
-    "fileFallback": false
+    "fileFallback": false,
+    "languageIds": [
+      {"language": "javascript", "variant": "jsx", "id": "javascriptreact"},
+      {"language": "typescript", "variant": "tsx", "id": "typescriptreact"}
+    ]
   }
 }

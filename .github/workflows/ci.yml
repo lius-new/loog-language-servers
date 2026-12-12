@@ -94,6 +94,7 @@ jobs:
       - name: Release script tests
         run: node --test scripts/register.test.mjs
       - name: Python tests
+        if: hashFiles(format('{0}/environment_tools_test.py', matrix.folder)) != ''
         run: python3 environment_tools_test.py
       - name: Rust tests
         run: node scripts/test.mjs

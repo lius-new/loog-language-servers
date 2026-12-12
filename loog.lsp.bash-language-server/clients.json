@@ -5,6 +5,9 @@
     "args": ["${extension}/node_modules/bash-language-server/out/cli.js", "start"],
     "markers": [],
     "outermost": false,
-    "fileFallback": false
+    "fileFallback": false,
+    "languageIds": [
+      {"language": "bash", "id": "shellscript"}
+    ]
   }
 }

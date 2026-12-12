@@ -5,6 +5,10 @@
     "args": ["${extension}/node_modules/typescript-language-server/lib/cli.mjs", "--stdio"],
     "markers": ["tsconfig.json", "jsconfig.json", "package.json"],
     "outermost": false,
-    "fileFallback": false
+    "fileFallback": false,
+    "languageIds": [
+      {"language": "javascript", "variant": "jsx", "id": "javascriptreact"},
+      {"language": "typescript", "variant": "tsx", "id": "typescriptreact"}
+    ]
   }
 }

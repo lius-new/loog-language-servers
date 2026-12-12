@@ -5,6 +5,11 @@
     "args": ["lsp-proxy"],
     "markers": ["biome.json", "biome.jsonc"],
     "outermost": false,
-    "fileFallback": false
+    "fileFallback": false,
+    "languageIds": [
+      {"language": "javascript", "variant": "jsx", "id": "javascriptreact"},
+      {"language": "typescript", "variant": "tsx", "id": "typescriptreact"},
+      {"language": "json", "suffix": ".jsonc", "id": "jsonc"}
+    ]
   }
 }
