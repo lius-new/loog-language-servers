@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Built against the Loog interface where a code action can name a group. Loog builds before that change do not load this version.
+
 ## 0.1.12
 
 - The extension no longer carries the code of other languages; what it does did not change.

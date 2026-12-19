@@ -260,6 +260,8 @@ pub fn action(
     Ok(ProviderAction {
         title: string(&value["title"]),
         kind: optional(&value["kind"]),
+        // A server that groups its actions (`group`) has them listed under one heading.
+        group: optional(&value["group"]).filter(|g| !g.trim().is_empty()),
         preferred: value["isPreferred"] == true,
         disabled: optional(&value["disabled"]["reason"]),
         edit: if value["edit"].is_null() {
