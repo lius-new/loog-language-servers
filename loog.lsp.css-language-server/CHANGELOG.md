@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.13
 
 - Built against the Loog interface where a code action can name a group and a text edit can be a snippet. Loog builds before that change do not load this version.
 

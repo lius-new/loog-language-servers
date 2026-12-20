@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.13
 
 - The code actions list now also offers refactorings ("Extract function", "Inline call") and source actions ("Organize imports", "Fix all"): gopls returns them only when the request names them.
 - Built against the Loog interface where a code action can name a group and a text edit can be a snippet. Loog builds before that change do not load this version.
