@@ -87,6 +87,8 @@ pub fn parse(
                 Ok(ResourceTextEdit {
                     range,
                     new_text: text.into(),
+                    // Rename edits from this server are plain text.
+                    snippet: false,
                 })
             })
             .collect::<Result<Vec<_>, String>>()?;
