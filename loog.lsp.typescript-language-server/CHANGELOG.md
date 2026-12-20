@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The code actions list now also offers source actions: "Organize imports", "Remove unused imports" and "Fix all".
 - Built against the Loog interface where a code action can name a group and a text edit can be a snippet. Loog builds before that change do not load this version.
 
 ## 0.1.12

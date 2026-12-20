@@ -318,6 +318,11 @@ impl Client {
                         json!({"diagnostics":diagnostics,"triggerKind":ctx.trigger_kind.max(1)});
                     if !ctx.action_kinds.is_empty() {
                         target["context"]["only"] = json!(ctx.action_kinds);
+                    } else {
+                        // typescript-language-server returns source actions (organize
+                        // imports, remove unused imports, fix all) only when the request
+                        // names them, so name every family it has.
+                        target["context"]["only"] = json!(["quickfix", "refactor", "source"]);
                     }
                     ("textDocument/codeAction", target)
                 }
