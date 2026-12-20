@@ -51,6 +51,7 @@ pub fn workspace_edit(
             .map(|v| FileTextEdit {
                 range: text.file_range(&v["range"]),
                 text: string(&v["newText"]),
+                snippet: v["insertTextFormat"] == 2,
             })
             .collect()
     };
