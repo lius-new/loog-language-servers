@@ -318,6 +318,11 @@ impl Client {
                         json!({"diagnostics":diagnostics,"triggerKind":ctx.trigger_kind.max(1)});
                     if !ctx.action_kinds.is_empty() {
                         target["context"]["only"] = json!(ctx.action_kinds);
+                    } else {
+                        // gopls reads a request without kinds as "quickfix only", and builds
+                        // source actions (organize imports, fix all) only when they are named,
+                        // so name every family it has.
+                        target["context"]["only"] = json!(["quickfix", "refactor", "source"]);
                     }
                     ("textDocument/codeAction", target)
                 }
